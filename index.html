@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SparkyGo Chess · Stockfish</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">♞</span>
+        <div>
+          <h1>SparkyGo Chess</h1>
+          <p class="subtitle">vs Stockfish Engine</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span id="sdkBadge" class="badge badge-muted">Web Mode</span>
+        <span id="engineBadge" class="badge badge-info">Loading Stockfish...</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-section">
+        <div class="player-bar opponent">
+          <div class="player-info">
+            <span class="avatar">🤖</span>
+            <div>
+              <div class="player-name" id="aiLabel">Stockfish (Black)</div>
+              <div class="captured" id="capturedByBlack"></div>
+            </div>
+          </div>
+          <span class="turn-pill" id="aiThinking" hidden>Thinking...</span>
+        </div>
+
+        <div class="board-wrap">
+          <chess-board id="board" position="start" draggable-pieces></chess-board>
+        </div>
+
+        <div class="player-bar self">
+          <div class="player-info">
+            <span class="avatar">👤</span>
+            <div>
+              <div class="player-name" id="playerLabel">You (White)</div>
+              <div class="captured" id="capturedByWhite"></div>
+            </div>
+          </div>
+          <span class="turn-pill active" id="turnBadge">Your Turn</span>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h2>Match Settings</h2>
+          <label class="field">
+            <span>Difficulty (Stockfish Skill)</span>
+            <select id="difficulty">
+              <option value="1">Beginner (Skill 1)</option>
+              <option value="5">Casual (Skill 5)</option>
+              <option value="10" selected>Intermediate (Skill 10)</option>
+              <option value="15">Advanced (Skill 15)</option>
+              <option value="20">Master (Skill 20)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Play As</span>
+            <select id="playerSide">
+              <option value="w" selected>White</option>
+              <option value="b">Black</option>
+            </select>
+          </label>
+          <div class="actions">
+            <button id="newGameBtn" class="btn btn-primary">New Game</button>
+            <button id="flipBtn" class="btn">Flip Board</button>
+            <button id="undoBtn" class="btn">Undo</button>
+            <button id="resignBtn" class="btn btn-danger">Resign</button>
+          </div>
+        </div>
+
+        <div class="card status-card">
+          <h2>Status</h2>
+          <p id="statusText" class="status-text">White to move.</p>
+        </div>
+
+        <div class="card moves-card">
+          <h2>Moves</h2>
+          <div id="moveList" class="move-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="promoModal" class="modal" hidden>
+    <div class="modal-box">
+      <h3>Promote Pawn</h3>
+      <div class="promo-choices">
+        <button data-piece="q" class="promo-btn">♕ Queen</button>
+        <button data-piece="r" class="promo-btn">♖ Rook</button>
+        <button data-piece="b" class="promo-btn">♗ Bishop</button>
+        <button data-piece="n" class="promo-btn">♘ Knight</button>
+      </div>
+    </div>
+  </div>
+
+  <style id="boardHighlightStyle"></style>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
