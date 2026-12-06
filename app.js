@@ -26,6 +26,8 @@ const chess = new Chess();
 let playerColor = 'w';
 let resigned = false;
 let pendingPromo = null;
+let selectedSquare = null;
+let suppressBoardClickUntil = 0;
 
 function resolveDiscordClientId(params) {
   if (params.get('client_id')) return params.get('client_id');
@@ -146,6 +148,39 @@ function highlightSquares(squares) {
     .join('\n');
 }
 
+function executeMove(source, target, promotion) {
+  if (resigned || chess.isGameOver() || chess.turn() !== playerColor) return false;
+
+  const piece = chess.get(source);
+  if (!piece || piece.color !== playerColor) return false;
+
+  const isPromo =
+    (piece.color === 'w' && piece.type === 'p' && target[1] === '8') ||
+    (piece.color === 'b' && piece.type === 'p' && target[1] === '1');
+
+  if (isPromo && !promotion) {
+    const probe = chess.moves({ square: source, verbose: true })
+      .find((move) => move.to === target && move.promotion);
+    if (!probe) return false;
+    pendingPromo = { from: source, to: target };
+    promoModalEl.hidden = false;
+    return true;
+  }
+
+  try {
+    const move = chess.move({ from: source, to: target, promotion });
+    if (!move) return false;
+  } catch {
+    return false;
+  }
+
+  selectedSquare = null;
+  highlightSquares([]);
+  updateUI();
+  if (!chess.isGameOver()) triggerAIMove();
+  return true;
+}
+
 function updateUI() {
   board.setPosition(chess.fen());
 
@@ -216,6 +251,7 @@ function updateUI() {
 }
 
 board.addEventListener('drag-start', (e) => {
+  suppressBoardClickUntil = Date.now() + 500;
   const { piece } = e.detail;
   if (resigned || chess.isGameOver() || chess.turn() !== playerColor) {
     e.preventDefault();
@@ -230,6 +266,7 @@ board.addEventListener('drag-start', (e) => {
 });
 
 board.addEventListener('drop', (e) => {
+  suppressBoardClickUntil = Date.now() + 500;
   const { source, target, piece, setAction } = e.detail;
   if (source === target) {
     setAction('snapback');
@@ -275,6 +312,44 @@ board.addEventListener('drop', (e) => {
 
 board.addEventListener('snap-end', () => {
   board.setPosition(chess.fen());
+});
+
+board.addEventListener('click', (e) => {
+  if (Date.now() < suppressBoardClickUntil) return;
+
+  const squareEl = e.composedPath()
+    .find((node) => node instanceof HTMLElement && node.dataset?.square);
+  if (!squareEl) return;
+
+  const square = squareEl.dataset.square;
+  if (resigned || chess.isGameOver() || chess.turn() !== playerColor) return;
+
+  if (!selectedSquare) {
+    const piece = chess.get(square);
+    if (!piece || piece.color !== playerColor) return;
+    selectedSquare = square;
+    const legal = chess.moves({ square, verbose: true }).map((move) => move.to);
+    highlightSquares([square, ...legal]);
+    return;
+  }
+
+  if (selectedSquare === square) {
+    selectedSquare = null;
+    highlightSquares([]);
+    return;
+  }
+
+  if (!executeMove(selectedSquare, square)) {
+    const piece = chess.get(square);
+    if (piece && piece.color === playerColor) {
+      selectedSquare = square;
+      const legal = chess.moves({ square, verbose: true }).map((move) => move.to);
+      highlightSquares([square, ...legal]);
+    } else {
+      selectedSquare = null;
+      highlightSquares([]);
+    }
+  }
 });
 
 async function triggerAIMove() {
