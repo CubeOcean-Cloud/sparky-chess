@@ -28,7 +28,7 @@ let resigned = false;
 let pendingPromo = null;
 let selectedSquare = null;
 let suppressBoardClickUntil = 0;
-let resultRecorded = false;
+ let resultRecorded = false;
 
 function resolveDiscordClientId(params) {
   if (params.get('client_id')) return params.get('client_id');
