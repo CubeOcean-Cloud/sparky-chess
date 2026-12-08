@@ -28,6 +28,7 @@ let resigned = false;
 let pendingPromo = null;
 let selectedSquare = null;
 let suppressBoardClickUntil = 0;
+let resultRecorded = false;
 
 function resolveDiscordClientId(params) {
   if (params.get('client_id')) return params.get('client_id');
@@ -181,6 +182,29 @@ function executeMove(source, target, promotion) {
   return true;
 }
 
+function recordChessResult(result) {
+  if (resultRecorded) return;
+  resultRecorded = true;
+
+  const params = new URLSearchParams(window.location.search);
+  const guildId = params.get('guild_id') || '';
+  const userId = params.get('user_id') || '';
+  const apiUrl = params.get('api_url') || '';
+
+  if (!guildId || !userId || !apiUrl) return;
+
+  fetch(apiUrl, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      guild_id: guildId,
+      user_id: userId,
+      result,
+      skill: parseInt(difficultyEl.value, 10) || 10,
+    }),
+  }).catch((err) => console.warn('Gagal menyimpan hasil catur:', err));
+}
+
 function updateUI() {
   board.setPosition(chess.fen());
 
@@ -222,6 +246,7 @@ function updateUI() {
     statusEl.textContent = 'You resigned. Stockfish wins!';
     turnBadgeEl.classList.remove('active');
     turnBadgeEl.textContent = 'Game Over';
+    recordChessResult('loss');
     return;
   }
 
@@ -231,14 +256,19 @@ function updateUI() {
     if (chess.isCheckmate()) {
       const winner = chess.turn() === 'w' ? 'b' : 'w';
       statusEl.textContent = winner === playerColor ? 'Checkmate! You win!' : 'Checkmate! Stockfish wins!';
+      recordChessResult(winner === playerColor ? 'win' : 'loss');
     } else if (chess.isStalemate()) {
       statusEl.textContent = 'Draw by stalemate.';
+      recordChessResult('draw');
     } else if (chess.isThreefoldRepetition()) {
       statusEl.textContent = 'Draw by threefold repetition.';
+      recordChessResult('draw');
     } else if (chess.isInsufficientMaterial()) {
       statusEl.textContent = 'Draw by insufficient material.';
+      recordChessResult('draw');
     } else {
       statusEl.textContent = 'Draw.';
+      recordChessResult('draw');
     }
     return;
   }
@@ -373,6 +403,7 @@ function startNewGame() {
   chess.reset();
   resigned = false;
   pendingPromo = null;
+  resultRecorded = false;
   promoModalEl.hidden = true;
   playerColor = playerSideEl.value;
   board.orientation = playerColor === 'w' ? 'white' : 'black';

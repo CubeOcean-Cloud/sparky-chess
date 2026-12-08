@@ -1,12 +1,12 @@
 :root {
-  --bg: #111218;
-  --surface: #1b1d26;
-  --surface-2: #242734;
-  --border: #313546;
-  --text: #f3f4f6;
-  --muted: #9ca3af;
-  --accent: #5865f2;
-  --danger: #ef4444;
+  --bg: #161513;
+  --surface: #201f1c;
+  --surface-2: #2a2824;
+  --border: #38352f;
+  --text: #efede8;
+  --muted: #9b978e;
+  --accent: #629924;
+  --danger: #dc2626;
 }
 
 * {
@@ -89,8 +89,8 @@ body {
 }
 
 .badge-info {
-  border-color: rgba(88, 101, 242, 0.5);
-  color: #a5b4fc;
+  border-color: rgba(155, 151, 142, 0.4);
+  color: var(--text);
 }
 
 .badge-ok {
@@ -164,7 +164,14 @@ chess-board::part(board) {
 }
 
 .avatar {
-  font-size: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
   flex-shrink: 0;
 }
 
@@ -181,6 +188,7 @@ chess-board::part(board) {
   color: var(--muted);
   min-height: 16px;
   line-height: 1.1;
+  font-variant-emoji: text;
 }
 
 .turn-pill {

@@ -10,7 +10,13 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <span class="logo">♞</span>
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2Z" />
+            <path d="M8 17c.5-3 1.5-5 3-6.5-1.5-.5-3-.5-4.5 0L5 8l3-3 1.5-2c2.5 0 5.5 1.5 7 4.5 1 2 1 5.5 0 9.5" />
+            <circle cx="10.5" cy="7.5" r="0.75" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
         <div>
           <h1>SparkyGo Chess</h1>
           <p class="subtitle">vs Stockfish Engine</p>
@@ -26,7 +32,13 @@
       <section class="board-section">
         <div class="player-bar opponent">
           <div class="player-info">
-            <span class="avatar">🤖</span>
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+              </svg>
+            </span>
             <div>
               <div class="player-name" id="aiLabel">Stockfish (Black)</div>
               <div class="captured" id="capturedByBlack"></div>
@@ -41,7 +53,12 @@
 
         <div class="player-bar self">
           <div class="player-info">
-            <span class="avatar">👤</span>
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
             <div>
               <div class="player-name" id="playerLabel">You (White)</div>
               <div class="captured" id="capturedByWhite"></div>
@@ -96,10 +113,10 @@
     <div class="modal-box">
       <h3>Promote Pawn</h3>
       <div class="promo-choices">
-        <button data-piece="q" class="promo-btn">♕ Queen</button>
-        <button data-piece="r" class="promo-btn">♖ Rook</button>
-        <button data-piece="b" class="promo-btn">♗ Bishop</button>
-        <button data-piece="n" class="promo-btn">♘ Knight</button>
+        <button data-piece="q" class="promo-btn">Queen</button>
+        <button data-piece="r" class="promo-btn">Rook</button>
+        <button data-piece="b" class="promo-btn">Bishop</button>
+        <button data-piece="n" class="promo-btn">Knight</button>
       </div>
     </div>
   </div>
